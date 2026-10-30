@@ -9,7 +9,7 @@ Auteur: Nicolas Claveau-Chaput
 
 import numpy as np
 import matplotlib.pyplot as plt
-import SimpleITK as sitk
+from PIL import Image
 from scipy.ndimage import shift
 from scipy.ndimage import rotate
 

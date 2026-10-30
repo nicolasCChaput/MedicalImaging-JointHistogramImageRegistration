@@ -19,7 +19,7 @@ Auteur: Nicolas Claveau-Chaput
 import argparse
 
 from show_joint_hist import show_joint_hist
-from compare_pairs import compare_ssd, compare_cr, compare_im
+from compare_pairs import compare_pairs
 from transform_grid import trans_rigide, similitude
 from register_image import (
     translate_image,
@@ -59,6 +59,8 @@ def main():
     )
     parser_view.add_argument(
         "--bin",
+        type=int,
+        default=64,
         help="Lorem Ipsum"
     )
     # --- Fin show_joint_hist.py ---
@@ -68,36 +70,11 @@ def main():
     # Pour compare_pairs.py
     # ---
     parser_proj = subparsers.add_parser(
-        "compare_ssd",
-        help="Sum of squared differences between two images"
-    )
-
-    parser_proj.add_argument(
-        "--I",
-        help="Lorem Ipsum"
-    )
-    parser_proj.add_argument(
-        "--J",
-        help="Lorem Ipsum"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "compare_cr",
-        help="Correlation coefficient between two images"
-    )
-
-    parser_proj.add_argument(
-        "--I",
-        help="Lorem Ipsum"
-    )
-    parser_proj.add_argument(
-        "--J",
-        help="Lorem Ipsum"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "compare_im",
-        help="Mutual information between two images"
+        "compare",
+        help="Returns: "
+             "ssd: Sum of squared differences between two images"
+             "cr: Correlation coefficient between two images"
+             "im: Mutual information between two images"
     )
 
     parser_proj.add_argument(
@@ -234,20 +211,8 @@ def main():
         )
 
     # --- compare_pairs.py ---
-    elif args.command == "compare_ssd":
-        compare_ssd(
-            args.I,
-            args.J
-        )
-
-    elif args.command == "compare_cr":
-        compare_cr(
-            args.I,
-            args.J
-        )
-
-    elif args.command == "compare_im":
-        compare_im(
+    elif args.command == "compare":
+        compare_pairs(
             args.I,
             args.J
         )
