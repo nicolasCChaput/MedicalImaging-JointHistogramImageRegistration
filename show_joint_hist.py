@@ -1,7 +1,7 @@
 """
 show_joint_hist.py
 
-Affichage de l'histogramme conjoint de deux images.
+Numéro 1 - Affichage de l'histogramme conjoint de deux images.
 
 Arguments
 --I (REQUIS): Chemin vers l'image I. ("path/to/image.jpg ou png")

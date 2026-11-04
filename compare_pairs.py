@@ -1,7 +1,7 @@
 """
 compare_pairs.py
 
-Mesures de similarité entre deux images.
+Numéro 2 - Mesures de similarité entre deux images.
 
 Arguments
 --I (REQUIS): Chemin vers l'image I. ("path/to/image.jpg ou png")
