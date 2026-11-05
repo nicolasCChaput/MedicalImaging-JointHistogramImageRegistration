@@ -7,7 +7,7 @@ Arguments
 --I (REQUIS): Chemin vers l'image I. ("path/to/image.jpg ou png")
 --J (REQUIS): Chemin vers les images J. ("path/to/image.jpg ou png")
 
-Exemple d'usage (Windows):
+Exemple d'usage (Windows) :
     python3 main.py compare --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png"
 
 Auteur: Nicolas Claveau-Chaput
@@ -21,14 +21,14 @@ def ssd(array_I, array_J):
     """
     Sum of square differences entre deux images.
 
-    Parameters
+    Paramètres
     ----------
     array_I : array
         Array de la première image.
     array_J : array
         Array de la deuxième image.
 
-    Returns
+    Retours
     -------
     ssd : float
         Sum of square differences
@@ -44,14 +44,14 @@ def cr(array_I, array_J):
     """
     Coefficient de corrélation entre deux images.
 
-    Parameters
+    Paramètres
     ----------
     array_I : array
         Array de la première image.
     array_J : array
         Array de la deuxième image.
 
-    Returns
+    Retours
     -------
     coef_correlation : float
         Coefficient de corrélation
@@ -81,14 +81,14 @@ def im(array_I, array_J):
     """
     Information mutuelle.
 
-    Parameters
+    Paramètres
     ----------
     array_I : array
         Array de la première image.
     array_J : array
         Array de la deuxième image.
 
-    Returns
+    Retours
     -------
     im : float
         Information mutuelle
@@ -109,7 +109,7 @@ def compare_pairs(image_I_path, image_J_path):
     """
     Compare deux images avec SSD, CR et IM.
 
-    Parameters
+    Paramètres
     ----------
     image_I_path : array
         Chemin vers la première image.

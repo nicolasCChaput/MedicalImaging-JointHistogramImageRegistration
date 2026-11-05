@@ -8,7 +8,7 @@ Arguments
 --J (REQUIS): Chemin vers les images J. ("path/to/image.jpg ou png")
 --bin: Nombre de classes, soit le nombre d'intervalles de valeurs.
 
-Exemple d'usage (Windows):
+Exemple d'usage (Windows) :
     python3 main.py joint_hist --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png" --bin 128
 
 Auteur: Nicolas Claveau-Chaput
@@ -23,7 +23,7 @@ def joint_hist(array_I, array_J, bin):
     """
     Calcule l'histogramme conjoint de deux images.
 
-    Parameters
+    Paramètres
     ----------
     I : array
         Array de la première image.
@@ -32,7 +32,7 @@ def joint_hist(array_I, array_J, bin):
     bins : int
         Nombre de classes, soit le nombre d'intervalles de valeurs.
 
-    Returns
+    Retours
     -------
     histogram : array
         Histogramme conjoint.
@@ -80,7 +80,7 @@ def show_joint_hist(image_I_path, image_J_path, bin):
     """
     Affiche l'histogramme conjoint de deux images.
 
-    Parameters
+    Paramètres
     ----------
     image_I_path : array
         Chemin vers la première image.

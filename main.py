@@ -3,15 +3,14 @@ main.py
 
 Gestionnaire du argparser.
 
-Ce fichier agit comme point d'entrée principal du projet et permet
+Ce fichier agit comme point d'entrée principale du projet et permet
 d'accéder aux différentes fonctionnalités développées dans le cadre
 du TP2.
 
 Sous-commandes disponibles :
-    view        : Affichage d'images médicales
-    projection  : Calcul de projections MIP et MinIP
-    stats       : Calcul de statistiques d'images
-    denoise     : Application de méthodes de débruitage
+    joint_hist     : Affichage d'histogramme conjoint de deux images.
+    compare        : Mesure de similarité entre deux images.
+    trans_rigid   : Transformation sur des grilles de points.
 
 Auteur: Nicolas Claveau-Chaput
 """
@@ -20,7 +19,7 @@ import argparse
 
 from show_joint_hist import show_joint_hist
 from compare_pairs import compare_pairs
-from transform_grid import trans_rigide, similitude
+from transform_grid import transform_grid
 from register_image import (
     translate_image,
     register_translation_ssd,
@@ -45,23 +44,24 @@ def main():
     # ---
     parser_view = subparsers.add_parser(
         "joint_hist",
-        help="Display the joint histogram of two images"
+        help="Display the joint histogram of two images."
     )
 
     parser_view.add_argument(
         "--I",
         required=True,
-        help="Lorem Ipsum"
+        help="Image I."
     )
     parser_view.add_argument(
         "--J",
-        help="Lorem Ipsum"
+        required=True,
+        help="Image J."
     )
     parser_view.add_argument(
         "--bin",
         type=int,
         default=64,
-        help="Lorem Ipsum"
+        help="Size of the classes of colors."
     )
     # --- Fin show_joint_hist.py ---
 
@@ -79,11 +79,13 @@ def main():
 
     parser_proj.add_argument(
         "--I",
-        help="Lorem Ipsum"
+        required=True,
+        help="Image I."
     )
     parser_proj.add_argument(
         "--J",
-        help="Lorem Ipsum"
+        required=True,
+        help="Image J."
     )
     # --- Fin compare_pairs.py ---
 
@@ -92,38 +94,51 @@ def main():
     # Pour transform_grid.py
     # ---
     parser_proj = subparsers.add_parser(
-        "trans_rigide",
-        help="Returns matrix of the rigid transformation"
+        "trans_rigid",
+        help="Applies and shows a defined transformation applied to a 3D matrix of points."
     )
 
     parser_proj.add_argument(
         "--theta",
-        help="Lorem Ipsum"
+        type=float,
+        default=0,
+        help="Rotation over the x axis."
     )
     parser_proj.add_argument(
         "--omega",
-        help="Lorem Ipsum"
+        type=float,
+        default=0,
+        help="Rotation over the y axis."
     )
     parser_proj.add_argument(
         "--phi",
-        help="Lorem Ipsum"
+        type=float,
+        default=0,
+        help="Translation over the x axis."
     )
     parser_proj.add_argument(
         "--p",
-        help="Lorem Ipsum"
+        type=float,
+        default=0,
+        help="Translation over the y axis."
     )
     parser_proj.add_argument(
         "--q",
-        help="Lorem Ipsum"
+        type=float,
+        default=0,
+        help="Translation over the z axis."
     )
     parser_proj.add_argument(
         "--r",
+        type=float,
+        default=0,
         help="Lorem Ipsum"
     )
-
-    parser_proj = subparsers.add_parser(
-        "similitude",
-        help="Adds scaling"
+    parser_proj.add_argument(
+        "--s",
+        type=float,
+        default=1,
+        help="Scalling value."
     )
     # --- Fin transform_grid.py ---
 
@@ -218,18 +233,16 @@ def main():
         )
 
     # --- transform_grid.py ---
-    elif args.command == "trans_rigide":
-        trans_rigide(
+    elif args.command == "trans_rigid":
+        transform_grid(
             args.theta,
             args.omega,
             args.phi,
             args.p,
             args.q,
-            args.r
+            args.r,
+            args.s
         )
-
-    elif args.command == "similitude":
-        similitude()
 
     # --- register_image.py ---
     elif args.command == "translate_image":
