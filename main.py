@@ -20,13 +20,7 @@ import argparse
 from show_joint_hist import show_joint_hist
 from compare_pairs import compare_pairs
 from transform_grid import transform_grid
-from register_image import (
-    translate_image,
-    register_translation_ssd,
-    rotate_image,
-    register_rotation_ssd,
-    register_rigid_ssd
-)
+from register_image import register_image
 
 def main():
 
@@ -142,76 +136,87 @@ def main():
     )
     # --- Fin transform_grid.py ---
 
-
     # ---
     # Pour register_image.py
     # ---
     parser_proj = subparsers.add_parser(
-        "translate_image",
-        help="Translate images towards the vector (p,q)"
+        "register_image",
+        help="Translation, rotation ou recalage rigide utilisant le SSD."
+    )
+
+    parser_proj.add_argument(
+        "--type",
+        choices=["trans", "rotation", "rigid"],
+        required=True,
+        help="Type de recalage à effectuer."
     )
 
     parser_proj.add_argument(
         "--I",
-        help="Lorem Ipsum"
-    )
-    parser_proj.add_argument(
-        "--p",
-        help="Lorem Ipsum"
-    )
-    parser_proj.add_argument(
-        "--q",
-        help="Lorem Ipsum"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "register_translation_ssd",
-        help="2D image registration using translations only"
+        required=True,
+        help="Image de référence."
     )
 
     parser_proj.add_argument(
-        "--I"
-    )
-    parser_proj.add_argument(
-        "--J"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "rotate_image",
-        help="2D rotation theta of an image from the point (0, 0)"
+        "--J",
+        required=True,
+        help="Image à recaler."
     )
 
+    # Paramètres translation
     parser_proj.add_argument(
-        "--I"
-    )
-    parser_proj.add_argument(
-        "--theta"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "register_rotation_ssd",
-        help="2D image registration using rotations only"
+        "--search_radius",
+        type=float,
+        default=20,
+        help="Rayon maximal de recherche pour la translation."
     )
 
     parser_proj.add_argument(
-        "--I"
-    )
-    parser_proj.add_argument(
-        "--J"
-    )
-
-    parser_proj = subparsers.add_parser(
-        "register_rigid_ssd",
-        help="2D image registration using rotations only"
+        "--step",
+        type=float,
+        default=1,
+        help="Pas de recherche pour la translation ou la rotation."
     )
 
+    # Paramètres rotation
     parser_proj.add_argument(
-        "--I"
+        "--angle_min",
+        type=float,
+        default=-180,
+        help="Angle minimal à tester."
     )
+
     parser_proj.add_argument(
-        "--J"
+        "--angle_max",
+        type=float,
+        default=180,
+        help="Angle maximal à tester."
     )
+
+    # Paramètres descente de gradient
+    parser_proj.add_argument(
+        "--learning_rate",
+        type=float,
+        default=0.01,
+        help="Taux d'apprentissage de la descente de gradient."
+    )
+
+    parser_proj.add_argument(
+        "--delta",
+        type=float,
+        default=1.0,
+        help="Perturbation utilisée pour approximer le gradient."
+    )
+
+    parser_proj.add_argument(
+        "--max_iterations",
+        type=int,
+        default=100,
+        help="Nombre maximal d'itérations."
+    )
+
     # --- Fin register_image.py ---
+
 
     # --- Gestion de l'appel de main.py ---
 
@@ -245,35 +250,18 @@ def main():
         )
 
     # --- register_image.py ---
-    elif args.command == "translate_image":
-        translate_image(
+    elif args.command == "register_image":
+        register_image(
+            args.type,
             args.I,
-            args.p,
-            args.q
-        )
-
-    elif args.command == "register_translation_ssd":
-        register_translation_ssd(
-            args.I,
-            args.J
-        )
-
-    elif args.command == "rotate_image":
-        rotate_image(
-            args.I,
-            args.theta
-        )
-
-    elif args.command == "register_rotation_ssd":
-        register_rotation_ssd(
-            args.I,
-            args.J
-        )
-
-    elif args.command == "register_rigid_ssd":
-        register_rigid_ssd(
-            args.I,
-            args.J
+            args.J,
+            args.search_radius,
+            args.step,
+            args.angle_min,
+            args.angle_max,
+            args.learning_rate,
+            args.delta,
+            args.max_iterations
         )
 
 

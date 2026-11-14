@@ -4,9 +4,12 @@ show_joint_hist.py
 Numéro 1 - Affichage de l'histogramme conjoint de deux images.
 
 Arguments
---I (REQUIS): Chemin vers l'image I. ("path/to/image.jpg ou png")
---J (REQUIS): Chemin vers les images J. ("path/to/image.jpg ou png")
---bin: Nombre de classes, soit le nombre d'intervalles de valeurs.
+    --I (REQUIS) : string
+        Chemin vers l'image I. ("path/to/image.jpg ou png")
+    --J (REQUIS) : string
+        Chemin vers les images J. ("path/to/image.jpg ou png")
+    --bin : int
+        Nombre de classes, soit le nombre d'intervalles de valeurs.
 
 Exemple d'usage (Windows) :
     python3 main.py joint_hist --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png" --bin 128

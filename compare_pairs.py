@@ -4,8 +4,10 @@ compare_pairs.py
 Numéro 2 - Mesures de similarité entre deux images.
 
 Arguments
---I (REQUIS): Chemin vers l'image I. ("path/to/image.jpg ou png")
---J (REQUIS): Chemin vers les images J. ("path/to/image.jpg ou png")
+    --I (REQUIS) : string
+        Chemin vers l'image I. ("path/to/image.jpg ou png")
+    --J (REQUIS) : string
+        Chemin vers les images J. ("path/to/image.jpg ou png")
 
 Exemple d'usage (Windows) :
     python3 main.py compare --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png"
@@ -58,19 +60,19 @@ def cr(array_I, array_J):
     """
 
     # Convertir nos array en vecteur 1D
-    vector_I = array_I.flatten()
-    vector_J = array_J.flatten()
+    vecteur_I = array_I.flatten()
+    vecteur_J = array_J.flatten()
 
     # Moyennes des vecteurs
-    moyenne_I = np.mean(vector_I)
-    moyenne_J = np.mean(vector_J)
+    moyenne_I = np.mean(vecteur_I)
+    moyenne_J = np.mean(vecteur_J)
 
     # Calcul du coefficients de corrélation tel que vu dans les notes de cours (diapo 88)
     # Formule du numérateur
-    num = np.sum((vector_I - moyenne_I) * (vector_J - moyenne_J))
+    num = np.sum((vecteur_I - moyenne_I) * (vecteur_J - moyenne_J))
 
     # Formule du dénominateur
-    den = np.sqrt(np.sum((vector_I - moyenne_I) ** 2)) * np.sqrt(np.sum((vector_J - moyenne_J) ** 2))
+    den = np.sqrt(np.sum((vecteur_I - moyenne_I) ** 2)) * np.sqrt(np.sum((vecteur_J - moyenne_J) ** 2))
 
     coef_correlation = num / den
 
@@ -95,12 +97,12 @@ def im(array_I, array_J):
     """
 
     # Convertir nos array en vecteur 1D
-    vector_I = array_I.flatten()
-    vector_J = array_J.flatten()
+    vecteur_I = array_I.flatten()
+    vecteur_J = array_J.flatten()
 
     # Calculer l'information mutuel
     # Référence: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mutual_info_score.html
-    im = mutual_info_score(vector_I, vector_J)
+    im = mutual_info_score(vecteur_I, vecteur_J)
 
     return im
 

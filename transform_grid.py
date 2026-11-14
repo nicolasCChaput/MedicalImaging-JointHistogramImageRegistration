@@ -60,7 +60,7 @@ def grid_generator(width= 20, length= 20, height= 5):
     return np.array(points)
 
 
-def trans_rigide(theta, omega, phi, p, q, r):
+def trans_rigid(theta, omega, phi, p, q, r):
     """
     Crée la matrice de transformation rigide selon :
         - Une rotation d'angle theta autour de l'axe x.
@@ -155,7 +155,7 @@ def similitude(s, theta, omega, phi, p, q, r):
     Paramètres
     ----------
     s : float
-        Homothétie (scaling) ajouter à la transformations.
+        Homothétie (scaling) ajouter à la transformation.
     theta : float
         Angle de rotation autour de l'axe des x en degré.
     omega : float
@@ -176,7 +176,7 @@ def similitude(s, theta, omega, phi, p, q, r):
     """
 
     # Matrice des transformée
-    matrice_transformée = trans_rigide(theta, omega, phi, p, q, r)
+    matrice_transformée = trans_rigid(theta, omega, phi, p, q, r)
 
     # Applicage du scalling
     matrice_transformée[:3, :3] *= s
@@ -207,7 +207,8 @@ def afficher_grilles(grille_originale,grille_transformee):
         grille_originale[:, 2],
         c="black",
         label="Original",
-        alpha=0.5
+        alpha=0.5,
+        s=5
     )
 
     # Grille transformée
@@ -217,7 +218,8 @@ def afficher_grilles(grille_originale,grille_transformee):
         grille_transformee[:, 2],
         c="red",
         label="Transformed",
-        alpha=0.8
+        alpha=0.8,
+        s=15
     )
 
     # Légende
@@ -243,14 +245,19 @@ def transform_grid(theta, omega, phi, p, q, r, s):
     
     grille_originale = grid_generator()
 
-    # S'il y a une valeur au scalling, appeler similitude, sinon trans_rigide
+    # S'il y a une valeur au scalling, appeler similitude, sinon trans_rigid
     if s != 1:
         matrice_transformée = similitude(s, theta, omega, phi, p, q, r)
     else:
-        matrice_transformée = trans_rigide(theta, omega, phi, p, q, r)
+        matrice_transformée = trans_rigid(theta, omega, phi, p, q, r)
 
     # Appliqué la matrice de transformation sur la grille originale
-    grille_transformée = grille_originale @ matrice_transformée
+    # Initialement grille_transformée = grille_originale @ matrice_transformée
+    # Avec l'aide de Copilot, j'ai identifié que la transformation sur la grille transformée était mal appliqué sur les translations
+    grille_transformée = (matrice_transformée @ grille_originale.T).T
+
+    # print(grille_originale[0])
+    # print(grille_transformée[0])
 
     # Afficher les grilles
     afficher_grilles(grille_originale, grille_transformée)
