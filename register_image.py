@@ -52,6 +52,7 @@ Exemples d'usage (Windows)
 
 Auteur: Nicolas Claveau-Chaput
 """
+from pickletools import optimize
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -297,7 +298,7 @@ def rigid_transform(image, p, q, theta):
 
 
 
-def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_iterations):
+def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_iterations, optimization):
     """
     Translation et rotation d'une image 2D.
 
@@ -350,30 +351,54 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
         gradient_theta = (ssd(array_I,rigid_transform(array_J, p, q, theta + delta)) - valeur_ssd) / delta
 
         # Descente de gradient
-        p = p - (learning_rate * gradient_p)
-        q = q - (learning_rate * gradient_q)
-        theta = theta - (learning_rate * gradient_theta)
+        nouveau_p = p - (learning_rate * gradient_p)
+        nouveau_q = q - (learning_rate * gradient_q)
+        nouveau_theta = theta - (learning_rate * gradient_theta)
 
-        # Affichage (fournit par Copilot)
-        print(
-            f"Itération {iteration}"
-            f" | SSD={valeur_ssd:.2f}"
-            f" | p={p:.2f}"
-            f" | q={q:.2f}"
-            f" | theta={theta:.2f}"
-        )
+        ###
+        # OPTIMISATION PAR PAS ADAPTATIF
+        ###
+        if(optimize == True):
+            # Calcul du SSD avec les nouveaux paramètres
+            nouvelle_transformée_J = rigid_transform(array_J, nouveau_p, nouveau_q, nouveau_theta)
+
+            nouveau_ssd = ssd(array_I, nouvelle_transformée_J)
+            # Pas adaptatif
+            if nouveau_ssd < valeur_ssd:
+
+                # Accepter la mise à jour
+                p = nouveau_p
+                q = nouveau_q
+                theta = nouveau_theta
+
+                # Augmenter légèrement le pas
+                learning_rate *= 1.05
+
+            else:
+                # Refuser la mise à jour et réduire le pas
+                learning_rate *= 0.5
 
         # Affichage pour débogage
         plt.clf()
         plt.imshow(transformée_J, cmap="gray")
         plt.pause(0.01)
 
-    print("")
-    print("Paramètres finaux")
-    print(f"p = {p}")
-    print(f"q = {q}")
-    print(f"theta = {theta}")
-    print(f"SSD = {energies_enregistrées[-1]}")
+    if (optimize == True):
+        print(
+            f"Itération {iteration}"
+            f" | SSD={valeur_ssd:.2f}"
+            f" | lr={learning_rate:.2e}"
+            f" | p={p:.2f}"
+            f" | q={q:.2f}"
+            f" | theta={theta:.2f}"
+        )
+    else:
+        print("")
+        print("Paramètres finaux")
+        print(f"p = {p}")
+        print(f"q = {q}")
+        print(f"theta = {theta}")
+        print(f"SSD = {energies_enregistrées[-1]}")
 
     # Affichage de la courbe d'énergie
     plt.figure(figsize=(8, 5))
@@ -385,7 +410,7 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
     plt.show()
 
 
-def register_image(type, image_I_path, image_J_path, search_radius, step, angle_min, angle_max, learning_rate, delta, max_iterations):
+def register_image(type, image_I_path, image_J_path, search_radius, step, angle_min, angle_max, learning_rate, delta, max_iterations, optimization):
     """
     Gestion des appels des translation, rotation et transformation rigide
 
@@ -400,5 +425,5 @@ def register_image(type, image_I_path, image_J_path, search_radius, step, angle_
         register_rotation_ssd(image_I_path, image_J_path, angle_min, angle_max, step)
         return
     elif(type == "rigid"):
-        register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_iterations)
+        register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_iterations, optimization)
         return

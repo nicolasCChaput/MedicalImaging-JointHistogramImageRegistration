@@ -141,26 +141,26 @@ def main():
     # ---
     parser_proj = subparsers.add_parser(
         "register_image",
-        help="Translation, rotation ou recalage rigide utilisant le SSD."
+        help="Translation, rotation or rigid registration using ssd."
     )
 
     parser_proj.add_argument(
         "--type",
         choices=["trans", "rotation", "rigid"],
         required=True,
-        help="Type de recalage à effectuer."
+        help="Type of registration to apply."
     )
 
     parser_proj.add_argument(
         "--I",
         required=True,
-        help="Image de référence."
+        help="Reference image."
     )
 
     parser_proj.add_argument(
         "--J",
         required=True,
-        help="Image à recaler."
+        help="Image to register."
     )
 
     # Paramètres translation
@@ -168,14 +168,14 @@ def main():
         "--search_radius",
         type=float,
         default=20,
-        help="Rayon maximal de recherche pour la translation."
+        help="Maxmum radius for the translation's search."
     )
 
     parser_proj.add_argument(
         "--step",
         type=float,
         default=1,
-        help="Pas de recherche pour la translation ou la rotation."
+        help="Search step for the translation's search."
     )
 
     # Paramètres rotation
@@ -183,14 +183,14 @@ def main():
         "--angle_min",
         type=float,
         default=-180,
-        help="Angle minimal à tester."
+        help="Minimal angle to test."
     )
 
     parser_proj.add_argument(
         "--angle_max",
         type=float,
         default=180,
-        help="Angle maximal à tester."
+        help="Maximum angle to test."
     )
 
     # Paramètres descente de gradient
@@ -198,21 +198,28 @@ def main():
         "--learning_rate",
         type=float,
         default=0.01,
-        help="Taux d'apprentissage de la descente de gradient."
+        help="Learning rate to the gradient descent."
     )
 
     parser_proj.add_argument(
         "--delta",
         type=float,
         default=1.0,
-        help="Perturbation utilisée pour approximer le gradient."
+        help="Pertubation used to approximate the gradient."
     )
 
     parser_proj.add_argument(
         "--max_iterations",
         type=int,
         default=100,
-        help="Nombre maximal d'itérations."
+        help="Max number of iteration."
+    )
+
+    parser_proj.add_argument(
+        "--optimization",
+        type=bool,
+        default=False,
+        help="Apply optimization."
     )
 
     # --- Fin register_image.py ---
@@ -261,7 +268,8 @@ def main():
             args.angle_max,
             args.learning_rate,
             args.delta,
-            args.max_iterations
+            args.max_iterations,
+            args.optimization
         )
 
 
