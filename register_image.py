@@ -48,11 +48,10 @@ Exemples d'usage (Windows)
     python3 main.py register_image --type rotation --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png" --angle_min -45 --angle_max 45 --step 1
 
     Recalage rigide :
-    python3 main.py register_image --type rigid --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png" --learning_rate 0.01 --delta 0.5 --max_iterations 100
+    python3 main.py register_image --type rigid --I "C:/path/to/Data_TP2/I1.png" --J "C:/path/to/Data_TP2/J1.png" --learning_rate 0.01 --delta 0.5 --max_iterations 100 --optimization Yes
 
 Auteur: Nicolas Claveau-Chaput
 """
-from pickletools import optimize
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -149,7 +148,7 @@ def register_translation_ssd(image_I_path, image_J_path, search_radius, step):
                 # Affichage pour débogage
                 plt.clf()
                 plt.imshow(translation_J, cmap="gray")
-                plt.pause(0.01)
+                plt.pause(0.2)
 
     # Affichage (fournit par Copilot)
     print("")
@@ -251,7 +250,7 @@ def register_rotation_ssd(image_I_path, image_J_path, angle_min, angle_max, step
             # Affichage pour débogage
             plt.clf()
             plt.imshow(rotation_J, cmap="gray")
-            plt.pause(0.01)
+            plt.pause(0.2)
 
     # Affichage (fournit par Copilot)
     print("")
@@ -332,7 +331,7 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
 
     energies_enregistrées = []
 
-    for iteration in range(max_iterations):
+    for iteration in range(max_iterations + 1):
 
         # Application de la translation et rotation
         transformée_J = rigid_transform(array_J, p, q, theta)
@@ -358,7 +357,7 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
         ###
         # OPTIMISATION PAR PAS ADAPTATIF
         ###
-        if(optimize == True):
+        if optimization == "Yes":
             # Calcul du SSD avec les nouveaux paramètres
             nouvelle_transformée_J = rigid_transform(array_J, nouveau_p, nouveau_q, nouveau_theta)
 
@@ -377,13 +376,17 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
             else:
                 # Refuser la mise à jour et réduire le pas
                 learning_rate *= 0.5
+        else: # Standard
+            p = nouveau_p
+            q = nouveau_q
+            theta = nouveau_theta
 
         # Affichage pour débogage
         plt.clf()
+        plt.title(f"Itération {iteration}")
         plt.imshow(transformée_J, cmap="gray")
-        plt.pause(0.01)
+        plt.pause(0.1)
 
-    if (optimize == True):
         print(
             f"Itération {iteration}"
             f" | SSD={valeur_ssd:.2f}"
@@ -392,13 +395,14 @@ def register_rigid_ssd(image_I_path, image_J_path, learning_rate, delta, max_ite
             f" | q={q:.2f}"
             f" | theta={theta:.2f}"
         )
-    else:
-        print("")
-        print("Paramètres finaux")
-        print(f"p = {p}")
-        print(f"q = {q}")
-        print(f"theta = {theta}")
-        print(f"SSD = {energies_enregistrées[-1]}")
+
+    print("")
+    print("Paramètres finaux")
+    print(f"p = {p}")
+    print(f"q = {q}")
+    print(f"theta = {theta}")
+    print(f"SSD = {min(energies_enregistrées)}")
+    print(f"Optimized = {optimization}")
 
     # Affichage de la courbe d'énergie
     plt.figure(figsize=(8, 5))
@@ -416,6 +420,27 @@ def register_image(type, image_I_path, image_J_path, search_radius, step, angle_
 
     Paramètres
     ----------
+    type : string
+        Type de transformation souhaitée.
+    image_I_path : string
+        Image de référence.
+    image_J_path : string
+        Image à recaler.
+    search_radius : float
+        Rayon de recherche de la translation.
+    step : float
+        Pas de la translation / Pas angulaire.
+    angle_min : float
+        Angle minimum à tester.
+    angle_max : float
+        Angle maximum à tester.
+    learning rate : float
+        Taux d'apprentissage utilisé lors de la descente de gradient.
+        Contrôle l'amplitude des mises à jour des paramètres.
+    delta : float
+        Pertubation pour approximer le gradient de la fonction ssd
+    max_iterations : int
+        Nombre d'itérations maximales de la descente de gradient.
     """
 
     if(type == "trans"):

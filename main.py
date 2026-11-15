@@ -197,7 +197,7 @@ def main():
     parser_proj.add_argument(
         "--learning_rate",
         type=float,
-        default=0.01,
+        default=0.00001,
         help="Learning rate to the gradient descent."
     )
 
@@ -211,14 +211,14 @@ def main():
     parser_proj.add_argument(
         "--max_iterations",
         type=int,
-        default=100,
+        default=50,
         help="Max number of iteration."
     )
 
     parser_proj.add_argument(
         "--optimization",
-        type=bool,
-        default=False,
+        choices=["Yes", "No"],
+        default="No",
         help="Apply optimization."
     )
 
